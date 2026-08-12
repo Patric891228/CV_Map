@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聲優維基查詢</title>
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="panel query-panel">
+      <div>
+        <p class="eyebrow">Wikipedia Voice Actor Index</p>
+        <h1>聲優作品查詢</h1>
+      </div>
+
+      <form id="searchForm" class="search-form">
+        <div class="language-toggle" role="radiogroup" aria-label="選擇 Wikipedia 語言">
+          <button type="button" class="language-button active" data-language="ja">日文維基</button>
+          <button type="button" class="language-button" data-language="zh">中文維基</button>
+        </div>
+
+        <label class="name-field">
+          <span>聲優姓名</span>
+          <input id="nameInput" name="name" type="text" placeholder="例如：花澤香菜" autocomplete="off" required>
+        </label>
+
+        <button class="primary-button" type="submit">查詢作品</button>
+      </form>
+
+      <p id="statusText" class="status-text">輸入與所選維基條目完全一致的姓名。</p>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Results</p>
+          <h2>查詢結果</h2>
+        </div>
+        <button id="downloadButton" class="ghost-button" type="button" disabled>輸出 JSON</button>
+      </div>
+
+      <div class="summary-grid">
+        <div>
+          <span>聲優姓名</span>
+          <strong id="voiceActorName">-</strong>
+        </div>
+        <div>
+          <span>作品角色筆數</span>
+          <strong id="workCount">0</strong>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>分類</th>
+              <th>作品名字</th>
+              <th>角色名稱</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody">
+            <tr><td colspan="3" class="empty-cell">尚未查詢</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel json-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Preview</p>
+          <h2>JSON 預覽</h2>
+        </div>
+      </div>
+      <pre id="jsonPreview">{
+  "voice_actor_id": "",
+  "voice_actor_name": "",
+  "language": "",
+  "works": []
+}</pre>
+    </section>
+  </main>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>
